@@ -1,0 +1,1 @@
+const num=x=>{const w=Math.floor(x+.01),f=x-w,g=[[.125,"⅛"],[.25,"¼"],[.333,"⅓"],[.5,"½"],[.667,"⅔"],[.75,"¾"]];if(f<.06)return""+(w||"⅛");if(f>.9)return""+(w+1);return(w||"")+g.reduce((a,b)=>Math.abs(b[0]-f)<Math.abs(a[0]-f)?b:a)[1]};

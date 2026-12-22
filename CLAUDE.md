@@ -1,0 +1,39 @@
+# Recipe book – rules for Claude
+
+A recipe book web app for Bennett and Sarah (family joins later). See README.md for the full description, recipe format and plan.
+
+## Building
+- Edit the pieces in `src/`, never `public/index.html` directly.
+- After any edit, run `sh build.sh`. It joins `src/*` in name order into `public/index.html`.
+- `src/01-head.html` holds the page head, all CSS, icons and layout. One `<script>` block starts in `03-setup.js` and ends in `12-routing-events.js` (`}</script></body></html>`). A new file sorted after `12-` would land after `</html>`, so put new code inside an existing piece.
+- Commit the rebuilt `public/index.html` together with the `src/` change.
+
+## Keep as is
+- Keep the look and features exactly as they are unless Bennett asks for a change.
+- Never change an existing recipe `id`; add new recipes to the end of `RECIPES`.
+- Never put `{` or `}` in recipe tips; `{key}` placeholders are only for steps.
+- Keep chilli optional in gentle recipes.
+- Methods stay in our own words; amounts are a middle ground between the listed sources.
+
+## Recipe format (in `src/02-recipes.js.html`)
+`{id, name, cuisine, origin, course, blurb, serves, unit?, time, tags, look:[kind, foodColour, garnishColours[], vesselColour] (or art), groups:[[groupName,{key:[amount, unit, name, plural?]}]], steps:[[title, text with {key}, timerMinutes?]], tips:[...], src:[[siteName,url]], family?}`
+- Units: `g`, `ml`, `tsp`, `tbsp` or empty (counted). Amount 0 = no amount shown.
+- Cuisines: `family, south, north, asian, west, arabic, fusion`. Tags include `Gentle`, `Vegan`, `Vegetarian`, `Spicy`, `Weekend`.
+
+## Data
+- Settings live in `localStorage` key `recipe-book`.
+- Shared data is four collections: `favs`, `plan` (one doc per day `{ids:[...]}`), `shop`, `notes` (handled in `src/06-data-sync.js`).
+- Inside Claude these use the artifact database; elsewhere they fall back to the browser's storage on each device. Photos only work inside Claude for now (`assets`); Supabase Storage replaces this in plan step 1.
+
+## Web app / hosting
+- Target: GitHub Pages at https://bennetthenzeler.github.io/recipe-book/ (served from `public/` by `.github/workflows/pages.yml`).
+- All paths must be relative (`./…`), because the site lives under `/recipe-book/`.
+- `public/sw.js` makes the app work offline: it fetches every file fresh when online (3 s limit) and falls back to the saved copy. When you add a file that `public/` serves, add it to `ASSETS` in `sw.js` and bump `VERSION`.
+- The service worker registers only on http(s) and not inside a frame, so `file://` and the Claude artifact are unaffected. To test install/offline locally: `cd public && python3 -m http.server 8765`, then open http://localhost:8765/.
+- Icons live in `public/icons/` (drawn from the app's bowl illustration on the accent colour). `icon.svg` is the source; the PNGs were made from it with `sips -s format png -z SIZE SIZE icon.svg --out …`.
+- Ask Bennett before creating GitHub repositories, pushing, or publishing anything.
+
+## Plan (from README)
+1. Installable web app on GitHub Pages; then Supabase (email login, household RLS, Storage for photos) replacing the artifact database; one-time import of local data.
+2. iPhone/Android via Capacitor (local notifications for timers, camera, keep awake; TestFlight / APK).
+3. Family: invite more emails to the household.

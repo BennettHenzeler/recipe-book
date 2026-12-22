@@ -1,0 +1,5 @@
+function beep(){try{[0,.3,.6,1.2,1.5,1.8].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g).connect(ac.destination);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.18)})}catch{}}
+function tick(){const now=Date.now(),run=[];let live=0;for(const k in S.t){const t=S.t[k];if(!t.done&&t.end<=now){t.done=1;save();beep()}if(now-t.end>36e5){delete S.t[k];save();continue}live++;run.push(`${t.name.split(": ").pop()}: ${t.done?"time is up":mmss(t.end-now)}`)}
+$("run").textContent=run.join("  ·  ");$("tdot").hidden=!live;$("tdot").textContent=live;
+document.querySelectorAll("[data-tk]").forEach(e=>{const t=S.t[e.dataset.tk];if(t)e.textContent=t.done?"Done":mmss(t.end-now)});
+if(R)document.querySelectorAll("[data-t]").forEach(b=>{const t=S.t[R.id+"/"+b.dataset.t];b.classList.toggle("on",!!t&&!t.done);b.classList.toggle("done",!!t?.done);b.innerHTML=ico("timer")+(!t?`${R.steps[b.dataset.t][2]} min timer`:t.done?"Time is up · Clear":mmss(t.end-now)+" · Cancel")})}
