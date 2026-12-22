@@ -10,7 +10,7 @@ function toLocal(msg){if(mode=="local")return;mode="local";D=S.d;subs.forEach(u=
 /* Supabase: shared data for the web version, after signing in with an emailed code. Copy the URL and publishable key from the
    Supabase dashboard (Project Settings, API Keys). Both are meant to be public: row-level security keeps each household's data private.
    Changes are queued on the device (localStorage "recipe-book-sb") and sent when online; photos are kept in the "recipe-photos" cache. */
-const SB_URL="",SB_KEY="";
+const SB_URL="https://xswdjyzsbqypkateusvh.supabase.co",SB_KEY="sb_publishable_B_0vzbiSlgbT7cgybhqGrA_nspN9YYC";
 const top1=/^https?:$/.test(location.protocol)&&window.top===window&&!window.claude?.use,web=top1&&!!SB_URL,SBK="recipe-book-sb";/* top1: a normal web page, not inside Claude */
 let sb=null,sbStep="",sbMail="",flushing=0,pht,SBS={};try{SBS=JSON.parse(localStorage[SBK])||{}}catch{}SBS.q??=[];
 const sbSave=()=>{try{localStorage[SBK]=JSON.stringify(SBS)}catch{}};
