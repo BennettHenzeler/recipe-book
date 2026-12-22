@@ -2,6 +2,9 @@
 
 A recipe book web app for Bennett and Sarah (family joins later). See README.md for the full description, recipe format and plan.
 
+- Live version (Claude artifact): https://claude.ai/artifact/VBkYwm4gfG4C8QHN3ztZXF (artifact id e44028c7-360e-49a1-b811-2e4cc45e8162). Its saved recipes, plan, shopping list, notes and photos live in the artifact database (collections `favs`, `plan`, `shop`, `notes`); that is the data to import into Supabase later. Don't republish the artifact unless Bennett asks.
+- Code: https://github.com/BennettHenzeler/recipe-book (branch `main`, local copy in `~/Projects/recipe-book`, kept out of iCloud Drive on purpose).
+
 ## Building
 - Edit the pieces in `src/`, never `public/index.html` directly.
 - After any edit, run `sh build.sh`. It joins `src/*` in name order into `public/index.html`.
