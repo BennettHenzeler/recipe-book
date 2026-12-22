@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Recipe book">
 <script>/* offline app: only on a real web address, not file:// or inside Claude's frame */
-if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)&&window.top===window)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol)&&window.top===window)addEventListener("load",()=>{if(!window.claude)navigator.serviceWorker.register("sw.js").catch(()=>{})})</script>
 <meta name="claude:search" content="A home recipe book app, or family cookbook, of 130 cross-checked recipes plus family recipes, grouped into recipe books: Calm tummy (gentle, mild, easy-to-digest food), Family, Vegan, Quick, Breakfast, Sweets and cuisines (South Indian, North Indian, Asian, European and Western, Arabic, fusion). Clean white list design with square thumbnails, search by dish or ingredient, Gentle and Vegan filters, favourites, serving scaler, shopping list, ingredients and method side by side on wide screens, and step-by-step cook mode with timers.">
 <style>
 :root{color-scheme:light dark;

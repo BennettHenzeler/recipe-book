@@ -26,7 +26,11 @@ A recipe book web app for Bennett and Sarah (family joins later). See README.md 
 ## Data
 - Settings live in `localStorage` key `recipe-book`.
 - Shared data is four collections: `favs`, `plan` (one doc per day `{ids:[...]}`), `shop`, `notes` (handled in `src/06-data-sync.js`).
-- Inside Claude these use the artifact database; elsewhere they fall back to the browser's storage on each device. Photos only work inside Claude for now (`assets`); Supabase Storage replaces this in plan step 1.
+- Inside Claude these use the artifact database (unchanged; keep that path working). On the web (`top1`: http(s), top-level, no `window.claude`) with `SB_URL` set, they use Supabase after an emailed-code sign-in; otherwise local storage.
+- Supabase code is the block at the top of `src/06-data-sync.js`. It plugs into the same `db`/`assets` interface as the artifact: `sbDB` queues writes in localStorage `recipe-book-sb` (`{hh, email, d, q}`) and `flush()` sends them; `pull()` reloads all four tables; realtime updates arrive via `listen()`. Photos are ids `sb:<household>/<uuid>.jpg` in the private `photos` bucket, cached in the `recipe-photos` cache.
+- Database: `supabase/schema.sql` (tables, row-level security by household email, storage policies). Households/members are added in the SQL Editor (`supabase/add-household.sql` is a template; never commit real emails).
+- `public/vendor/supabase.js` is supabase-js 2.121.0 (UMD). To update: download from npm, check the integrity hash, replace the file, bump `VERSION` in `sw.js`.
+- Testing without a real project: `tools/probe.swift` loads a URL in headless WebKit and runs a JS snippet (`swiftc -O tools/probe.swift -o /tmp/probe`, then `probe URL SECONDS 'js body with return'`; prints the result and page errors). `tools/mock.py PORT` stands in for Supabase (auth code, members, the four tables, storage). Serve a copy of `public/` with `SB_URL` pointed at the mock; never commit that copy.
 
 ## Web app / hosting
 - Target: GitHub Pages at https://bennetthenzeler.github.io/recipe-book/ (served from `public/` by `.github/workflows/pages.yml`).

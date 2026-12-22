@@ -53,6 +53,7 @@ if(d.swap){const v=all()[d.swap];return sheet(`<h2>Swaps for ${esc(v[2])}</h2><u
 if(d.install!=null){try{await desk.install.request()}catch{}return}
 if(d.openapp!=null){try{await desk.install.open?.()}catch{}return}
 if(d.migrate!=null){const L=S.d;Object.keys(L.favs).forEach(id=>put("favs",id,L.favs[id]));Object.entries(L.notes).forEach(([id,o])=>{const N=note(id);put("notes",id,{...o,...N,cooked:[...new Set([...(o.cooked||[]),...(N.cooked||[])])].sort()})});DAYS.forEach(([k])=>{const a=L.plan[k]?.ids||[];if(a.length)put("plan",k,{ids:[...dayIds(k),...a]})});Object.entries(L.shop).forEach(([id,o])=>{if(!D.shop[id])put("shop",id,o)});S.d={favs:{},plan:{},shop:{},notes:{}};save();toast("Copied to the shared book");return settings()}
+if(d.sendcode!=null)return sbSend();if(d.verify!=null)return sbVerify();if(d.signout!=null)return sbOut();if(d.reemail!=null){sbStep="";return settings()}
 if(d.go){return cookOpen()}
 if(d.photo!=null)return addPhoto();
 if(d.unphoto!=null){const N={...note(R.id)};delete N.photo;await put("notes",R.id,N);return rec()}

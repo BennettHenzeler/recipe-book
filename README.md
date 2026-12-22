@@ -12,6 +12,8 @@ A recipe book app for Bennett and Sarah (family later): 131 cross-checked recipe
 | `public/mom-sambar-note.jpg` | Mom's handwritten sambar note, cleaned up (shown on the Family book and the sambar recipe). |
 | `public/manifest.webmanifest`, `public/icons/` | Web app manifest and icons, so it installs to the home screen. |
 | `public/sw.js` | Service worker: keeps a copy of the app so it works offline. |
+| `public/vendor/supabase.js` | Supabase's browser library (supabase-js, MIT licence), kept here so the app works offline. |
+| `supabase/` | Database setup scripts to run in the Supabase SQL Editor. |
 | `.github/workflows/pages.yml` | Builds and publishes `public/` to GitHub Pages on every push to `main`. |
 | `src/` | The same app split into pieces, in the order they're joined. Edit these, not `public/index.html`. |
 | `build.sh` | Joins `src/` into `public/index.html`. Run `./build.sh` after any edit. |
@@ -49,7 +51,19 @@ Units are `g`, `ml`, `tsp`, `tbsp` or empty (counted items). Cuisines: `family, 
 Saved recipes, the meal plan, the shopping list and notes (cooked log, rating, note, photo id) live in four collections: `favs`, `plan` (one doc per day: `{ids:[...]}`), `shop` and `notes`.
 
 - Inside Claude, these use the Claude artifact database, so everyone invited to the artifact shares them.
-- Anywhere else (this folder, GitHub Pages), they fall back to the browser's own storage on each device.
+- On the web (GitHub Pages), they use **Supabase** once you sign in (Settings → Sync → email code). Changes are kept on the device while offline and sent when back online. Photos go to a private Supabase Storage bucket, one folder per household, and are cached on the device.
+- Otherwise (opened as a file, or before signing in), they stay in the browser's own storage on each device. After signing in, Settings offers to copy them into the shared book.
+
+### Supabase setup (once)
+
+1. Create a free project at supabase.com.
+2. SQL Editor: run `supabase/schema.sql`, then a filled-in copy of `supabase/add-household.sql` (don't commit the copy with real emails).
+3. Authentication → Users → Add user → Create new user for each person (same email, any password, Auto Confirm ticked).
+4. Authentication → Sign In / Providers: turn off "Allow new users to sign up".
+5. Authentication → Emails → Magic Link template: add the code, e.g. `<p>Your sign-in code: <strong>{{ .Token }}</strong></p>`.
+6. Put the Project URL and publishable key into `SB_URL` and `SB_KEY` at the top of the Supabase section in `src/06-data-sync.js`, then `sh build.sh`. Both are safe to publish; row-level security protects the data.
+
+Free Supabase projects pause after a week without use; restore them from the dashboard. The app keeps working offline in the meantime.
 
 ## Plan
 

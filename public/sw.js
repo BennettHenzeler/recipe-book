@@ -1,8 +1,8 @@
 /* Offline support. Every file is fetched fresh when online (3 s limit), and the last copy is used offline.
    Add new files served from public/ to ASSETS so they are saved on install; bump VERSION when ASSETS changes. */
-const VERSION = "v1", CACHE = "recipe-book-" + VERSION, WAIT = 3000;
+const VERSION = "v2", CACHE = "recipe-book-" + VERSION, WAIT = 3000;
 const ASSETS = ["./", "./manifest.webmanifest", "./mom-sambar-note.jpg", "./icons/icon.svg",
-  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png"];
+  "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png", "./icons/favicon-32.png", "./vendor/supabase.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

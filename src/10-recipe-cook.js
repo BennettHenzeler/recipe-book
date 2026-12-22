@@ -40,8 +40,8 @@ const sy={ok:"Shared. Saved recipes, the meal plan, the shopping list, notes and
 sheet(`<h2>Settings</h2>
 <div class="set"><div><b>Calm tummy mode</b><small>Show only gentle recipes everywhere, and offer milder versions of spicy dishes.</small></div><button class="tog" data-calm="${S.calm?0:1}" role="switch" aria-checked="${!!S.calm}" aria-label="Calm tummy mode"><i></i></button></div>
 <div class="set"><div><b>Measurements</b><small>Metric shows grams and millilitres; US shows cups, ounces and °F.</small></div>${seg("units",S.us?"1":"0",[["0","Metric"],["1","US"]])}</div>
-<div class="set col"><b>${ico(sync=="ok"?"cloud":"phone")}Sync</b><small>${sy}</small>${mode=="shared"&&local?`<button class="btn secondary" data-migrate>Copy ${local} item${local>1?"s":""} from this device to the shared book</button>`:""}${assets?"":`<small>Photos can be added by the owner and Editors of this recipe book.</small>`}</div>
-<div class="set col"><b>${ico("phone")}On your phone</b><small>To keep it handy, open the link in your browser and choose “Add to Home Screen” from the share menu. It needs an internet connection to load.</small>${inst}</div>
+<div class="set col"><b>${ico(sync=="ok"?"cloud":"phone")}Sync</b>${web?sbBlock(local):`<small>${sy}</small>${mode=="shared"&&local?`<button class="btn secondary" data-migrate>Copy ${local} item${local>1?"s":""} from this device to the shared book</button>`:""}${assets?"":`<small>Photos can be added by the owner and Editors of this recipe book.</small>`}`}</div>
+<div class="set col"><b>${ico("phone")}On your phone</b><small>To keep it handy, open the link in your browser and choose “Add to Home Screen” from the share menu. ${top1?"After the first visit it works offline too.":"It needs an internet connection to load."}</small>${inst}</div>
 <button class="btn primary" data-shut style="width:100%;margin-top:14px">Done</button>`,1)}
 /* cook mode */
 function cook(){const n=R.steps.length;$("pos").textContent=`Step ${step+1} of ${n}`;$("prog").style.width=(step+1)/n*100+"%";
